@@ -59,7 +59,7 @@ export default function Navbar() {
             } else if (scrollPos >= serviceCardsTop) {
                 navbar.classList.add('on-light'); navbar.classList.remove('on-dark');
             } else if (scrollPos >= showreelTop) {
-                navbar.classList.add('on-dark'); navbar.classList.remove('on-light');
+                navbar.classList.add('on-light'); navbar.classList.remove('on-dark');
             } else if (scrollPos >= contentTop) {
                 navbar.classList.add('on-light'); navbar.classList.remove('on-dark');
             } else {
