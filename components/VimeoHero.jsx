@@ -172,13 +172,14 @@ export default function VimeoHero() {
                 <video
                     ref={iframeRef}
                     poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1920&q=80"
-                    src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                    src="/assets/kalakaar-hero.mp4"
                     autoPlay
                     loop
                     muted
                     playsInline
                     className="vimeo-hero__iframe"
                     style={{ objectFit: 'cover', backgroundColor: '#111' }}
+                    onLoadedData={() => setIsLoaded(true)}
                 />
 
                 {/* Gradient fade */}
