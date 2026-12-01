@@ -354,116 +354,75 @@
     align-items: flex-start !important;
   }
 
-  /* ── 3D Clay Diorama Showreel ───────────────────────────────── */
-  .clay-showreel-section {
-    padding: 60px 12px 80px;
+  /* ── Showreel (Creator Showcase) ────────────────────────────── */
+  .showreel-section {
+    padding: 60px 16px 28px;
   }
 
-  .clay-monolith {
-    border-radius: 28px;
-    clip-path: polygon(
-      20px 0%,
-      calc(100% - 20px) 0%,
-      100% 20px,
-      100% calc(100% - 20px),
-      calc(100% - 20px) 100%,
-      20px 100%,
-      0% calc(100% - 20px),
-      0% 20px
-    );
+  .showreel__header {
+    margin-bottom: 36px;
   }
 
-  .clay-monolith__inner {
-    grid-template-columns: 1fr;
-    min-height: auto;
+  .showreel__title {
+    font-size: clamp(2rem, 7vw, 3rem);
+    letter-spacing: -1px;
   }
 
-  .clay-sidebar {
-    padding: 24px 18px;
-    border-right: none;
-    border-bottom: 2px solid rgba(190, 180, 168, 0.4);
-    gap: 20px;
+  .showreel__subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
   }
 
-  .clay-radio-list {
-    flex-direction: row;
+  .showreel__filters {
+    gap: 8px;
+    justify-content: flex-start;
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
-  .clay-radio-list::-webkit-scrollbar {
+  .showreel__filters::-webkit-scrollbar {
     display: none;
   }
 
-  .clay-radio-item {
+  .showreel__filter-btn {
     white-space: nowrap;
+    padding: 8px 16px;
+    font-size: 0.82rem;
     flex-shrink: 0;
-    padding: 8px 12px;
   }
 
-  .clay-main {
-    padding: 24px 14px 30px;
+  .showreel__grid {
+    grid-template-columns: 1fr;
     gap: 20px;
+    margin-bottom: 40px;
   }
 
-  .clay-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+  .creator-card {
+    aspect-ratio: 9 / 12.5;
+    border-radius: 18px;
   }
 
-  .clay-search-bar {
-    min-width: 100%;
+  .creator-card__name {
+    font-size: 1.35rem;
   }
 
-  .clay-header-actions {
-    justify-content: space-between;
+  .creator-card__tagline {
+    font-size: 0.82rem;
   }
 
-  .clay-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .clay-cubby-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  .clay-cubby {
-    aspect-ratio: 9 / 13;
-  }
-
-  .clay-cubby__shelf {
-    padding: 10px 10px 12px;
-  }
-
-  .clay-cubby__name {
-    font-size: 0.95rem;
-  }
-
-  .clay-cubby__price {
-    font-size: 0.88rem;
-  }
-
-  .clay-cubby__hire-btn {
-    padding: 5px 10px;
-    font-size: 0.74rem;
-  }
-
-  .clay-bottom-card {
+  .showreel__bottom-bar {
+    padding: 20px 16px;
     flex-direction: column;
     text-align: center;
-    padding: 20px 16px;
+    gap: 16px;
   }
 
-  .clay-join-btn {
+  .showreel__join-btn {
     width: 100%;
     justify-content: center;
-    text-align: center;
   }
 
   /* ── Double Marquee (Scaled to match desktop screenshot 1) ──── */
@@ -622,79 +581,4 @@
   .motion-card__subtitle {
     font-size: 2.2rem;
   }
-
-  .clay-cubby-grid,
-  .clay-catalog-cubby-grid,
-  .clay-octagonal-diorama-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
 }
-
-/* ─── Clay Diorama Responsive Adjustments ────────────────────────────────── */
-@media (max-width: 1024px) {
-  .clay-3d-viewport {
-    perspective: none;
-    padding: 10px 0 40px;
-  }
-
-  .clay-tablet-monolith,
-  .clay-3d-monolith {
-    transform: none !important;
-    max-width: 100%;
-  }
-
-  .clay-tablet-left-flank,
-  .clay-tablet-top-edge,
-  .clay-3d-top-face,
-  .clay-3d-left-flank {
-    display: none;
-  }
-
-  .clay-tablet-body,
-  .clay-monolith-body {
-    grid-template-columns: 1fr;
-    clip-path: none;
-    border-radius: 28px;
-  }
-
-  .clay-catalog-sidebar,
-  .clay-sidebar-panel {
-    border-right: none;
-    border-bottom: 1px solid rgba(220, 210, 198, 0.7);
-    padding: 24px 20px;
-  }
-
-  .clay-floating-popout-card {
-    transform: none;
-    box-shadow: 0 4px 12px rgba(60, 48, 36, 0.1);
-  }
-
-  .clay-catalog-main,
-  .clay-main-panel {
-    padding: 24px 20px;
-  }
-
-  .clay-catalog-cubby-grid,
-  .clay-octagonal-diorama-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .clay-catalog-cubby-grid,
-  .clay-octagonal-diorama-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .clay-main-header-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .clay-header-actions {
-    justify-content: space-between;
-  }
-}
-
-
