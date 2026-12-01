@@ -14,6 +14,29 @@ export default function VimeoHero() {
     const [isMuted, setIsMuted] = useState(true);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isLoaded, setIsLoaded] = useState(false);
+    const [videoSrc, setVideoSrc] = useState(null);
+    const playbackRef = useRef({ isPlaying: true, isMuted: true });
+
+    // Select mobile portrait hero video on <=768px viewports, desktop video otherwise
+    useEffect(() => {
+        const mq = window.matchMedia('(max-width: 768px)');
+        const updateSource = () => {
+            setVideoSrc(mq.matches ? '/assets/kalakaar-hero-mobile.mp4' : '/assets/kalakaar-hero.mp4');
+        };
+        updateSource();
+        mq.addEventListener('change', updateSource);
+        return () => mq.removeEventListener('change', updateSource);
+    }, []);
+
+    // Keep playback and mute state synced when responsive video source changes
+    useEffect(() => {
+        const video = iframeRef.current;
+        if (!video || !videoSrc) return;
+        video.muted = playbackRef.current.isMuted;
+        if (playbackRef.current.isPlaying) {
+            video.play().catch(() => {});
+        }
+    }, [videoSrc]);
 
     // Native video loads immediately enough that we don't need a heavy ready listener.
     // We already handle `setIsLoaded(true)` directly on the <video onLoadedData={...}> element.
@@ -99,19 +122,23 @@ export default function VimeoHero() {
     const togglePlay = (e) => {
         if (e) e.stopPropagation();
         if (!iframeRef.current) return;
+        const nextPlaying = !isPlaying;
+        playbackRef.current.isPlaying = nextPlaying;
         if (isPlaying) {
             iframeRef.current.pause();
         } else {
             iframeRef.current.play();
         }
-        setIsPlaying(p => !p);
+        setIsPlaying(nextPlaying);
     };
 
     const toggleMute = (e) => {
         if (e) e.stopPropagation();
         if (!iframeRef.current) return;
-        iframeRef.current.muted = !isMuted;
-        setIsMuted(m => !m);
+        const nextMuted = !isMuted;
+        playbackRef.current.isMuted = nextMuted;
+        iframeRef.current.muted = nextMuted;
+        setIsMuted(nextMuted);
     };
 
     const toggleFullscreen = (e) => {
@@ -172,7 +199,7 @@ export default function VimeoHero() {
                 <video
                     ref={iframeRef}
                     poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1920&q=80"
-                    src="/assets/kalakaar-hero.mp4"
+                    src={videoSrc || undefined}
                     autoPlay
                     loop
                     muted
